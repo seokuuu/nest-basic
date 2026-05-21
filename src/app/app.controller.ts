@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+  Query,
+} from '@nestjs/common';
 
 @Controller('users') // 예 : http : //loallhost:3000/users
 export class AppController {
@@ -31,5 +40,21 @@ export class AppController {
   @Get(':id')
   findOne(@Param('id') id: string) {
     return `ID가 ${id}인 사용자를 반환합니다.`;
+  }
+
+  /**
+   * [U] Update - PUT /users/:id
+   * 사용자 정보 수정
+   * PUT /users/5 {'name': '이몽룡'}
+   */
+
+  @Put(':id')
+  update(@Param('id') id: string, @Body() body: { name: string }) {
+    return `ID가 ${id}인 사용자의 이름을 ${body.name}으로 수정합니다.`;
+  }
+
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return `ID가 ${id}인 사용자를 삭제합니다.`;
   }
 }
